@@ -20,5 +20,7 @@ urlpatterns = [
     path("payment/esewa/failure/", views.esewa_failure, name="esewa_failure"),
     path("orders/", views.order_history, name="order_history"),
     path("orders/<int:pk>/", views.order_detail, name="order_detail"),
+    path("orders/<int:order_id>/reorder/", views.reorder, name="reorder"),
+    path("orders/item/<int:order_item_id>/add-to-cart/", views.add_order_item_to_cart, name="add_order_item_to_cart"),
     path("dashboard/", views.admin_dashboard, name="admin_dashboard"),
 ]

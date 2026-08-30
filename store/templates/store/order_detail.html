@@ -4,16 +4,26 @@
 <a href="{% url 'order_history' %}">&larr; Back to orders</a>
 <h1>Order #{{ order.id }}</h1>
 <p>Status: <span class="status">{{ order.get_status_display }}</span></p>
+{% if order.payment_status == "paid" %}
+<a class="btn btn-primary" href="{% url 'reorder' order.id %}">Reorder</a>
+{% endif %}
 <p>Placed on: {{ order.created_at|date:"Y-m-d H:i" }}</p>
 <p>Delivery Address: {{ order.address }}</p>
 <table>
-  <tr><th>Book</th><th>Price</th><th>Quantity</th><th>Subtotal</th></tr>
+  <tr><th>Book</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th></th></tr>
   {% for item in order.items.all %}
   <tr>
     <td>{{ item.book_title }}</td>
     <td>Rs. {{ item.price }}</td>
     <td>{{ item.quantity }}</td>
     <td>Rs. {{ item.subtotal }}</td>
+    <td>
+      {% if item.book and item.book.in_stock %}
+        <a class="btn btn-sm btn-primary" href="{% url 'add_order_item_to_cart' item.id %}">Add to Cart</a>
+      {% else %}
+        <span class="text-muted">Out of Stock</span>
+      {% endif %}
+    </td>
   </tr>
   {% endfor %}
 </table>

@@ -3,7 +3,6 @@ import hashlib
 import hmac
 import json
 import os
-import uuid
 from decimal import Decimal
 from urllib.parse import urlencode
 
@@ -310,6 +309,57 @@ def order_history(request):
 def order_detail(request, pk):
     order = get_object_or_404(Order, pk=pk, user=request.user)
     return render(request, "store/order_detail.html", {"order": order})
+
+
+@login_required
+def reorder(request, order_id):
+    """Add items from a previous order back to the cart."""
+    order = get_object_or_404(Order, id=order_id, user=request.user)
+    cart = _get_or_create_cart(request.user)
+    
+    # Add all items from the order to the cart
+    for item in order.items.all():
+        if item.book and item.book.in_stock():
+            cart_item, created = CartItem.objects.get_or_create(cart=cart, book=item.book)
+            if not created:
+                cart_item.quantity += item.quantity
+            else:
+                cart_item.quantity = item.quantity
+            cart_item.save()
+        else:
+            if item.book:
+                messages.warning(request, f'"{item.book_title}" is out of stock and was not added.')
+            else:
+                messages.warning(request, f'"{item.book_title}" is no longer available.')
+    
+    messages.success(request, "Items from this order have been added to your cart.")
+    return redirect("checkout")
+
+
+@login_required
+def add_order_item_to_cart(request, order_item_id):
+    """Add a single item from an order to the cart."""
+    order_item = get_object_or_404(OrderItem, id=order_item_id, order__user=request.user)
+    
+    if not order_item.book:
+        messages.error(request, f'"{order_item.book_title}" is no longer available.')
+        return redirect("order_detail", pk=order_item.order.id)
+    
+    if not order_item.book.in_stock():
+        messages.error(request, f'"{order_item.book.title}" is out of stock.')
+        return redirect("order_detail", pk=order_item.order.id)
+    
+    cart = _get_or_create_cart(request.user)
+    cart_item, created = CartItem.objects.get_or_create(cart=cart, book=order_item.book)
+    
+    if not created:
+        cart_item.quantity += order_item.quantity
+    else:
+        cart_item.quantity = order_item.quantity
+    cart_item.save()
+    
+    messages.success(request, f'"{order_item.book.title}" has been added to your cart.')
+    return redirect("cart")
 
 
 def _is_staff(user):
