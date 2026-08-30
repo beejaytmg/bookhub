@@ -17,7 +17,10 @@
         <a href="{% url 'cart' %}">Cart</a>
         <a href="{% url 'order_history' %}">My Orders</a>
         {% if user.is_staff %}<a href="{% url 'admin_dashboard' %}">Dashboard</a>{% endif %}
-        <a href="{% url 'logout' %}">Logout ({{ user.username }})</a>
+        <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit" class="logout-btn">Logout ({{ user.username }})</button>
+        </form>
       {% else %}
         <a href="{% url 'login' %}">Login</a>
         <a href="{% url 'register' %}">Register</a>

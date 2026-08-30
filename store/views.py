@@ -3,6 +3,7 @@ import hashlib
 import hmac
 import json
 import os
+import uuid
 from decimal import Decimal
 from urllib.parse import urlencode
 
