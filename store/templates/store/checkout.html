@@ -1,0 +1,24 @@
+{% extends "store/base.html" %}
+{% block title %}Checkout - BookHub{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+<h3>Order Summary</h3>
+<table>
+  <tr><th>Book</th><th>Quantity</th><th>Subtotal</th></tr>
+  {% for item in cart.items.all %}
+  <tr>
+    <td>{{ item.book.title }}</td>
+    <td>{{ item.quantity }}</td>
+    <td>Rs. {{ item.subtotal }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<h3>Total: Rs. {{ cart.total }}</h3>
+
+<form method="post" class="auth-form" style="margin-top:20px;">
+  {% csrf_token %}
+  <label>Delivery Address</label>
+  {{ form.address }}
+  <button class="btn" type="submit">Place Order</button>
+</form>
+{% endblock %}

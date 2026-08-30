@@ -1,0 +1,33 @@
+{% extends "store/base.html" %}
+{% block title %}{{ book.title }} - BookHub{% endblock %}
+{% block content %}
+<a href="{% url 'book_list' %}">&larr; Back to books</a>
+<div style="display:flex; gap:32px; margin-top:16px; flex-wrap:wrap;">
+  <div style="flex: 0 0 260px;">
+    {% if book.image %}
+      <img class="cover" src="{{ book.image.url }}" alt="{{ book.title }}">
+    {% else %}
+      <div class="cover-placeholder">No Cover</div>
+    {% endif %}
+  </div>
+  <div style="flex:1; min-width:260px;">
+    <h1>{{ book.title }}</h1>
+    <p>by {{ book.author }}</p>
+    {% if book.category %}<p>Category: {{ book.category.name }}</p>{% endif %}
+    {% if book.isbn %}<p>ISBN: {{ book.isbn }}</p>{% endif %}
+    <p class="price" style="font-size:1.3rem;">Rs. {{ book.price }}</p>
+    <p>{% if book.in_stock %}In stock: {{ book.stock }} available{% else %}<span style="color:#a02222;">Out of stock</span>{% endif %}</p>
+    <p>{{ book.description }}</p>
+    {% if user.is_authenticated %}
+      {% if book.in_stock %}
+        <form method="post" action="{% url 'add_to_cart' book.id %}">
+          {% csrf_token %}
+          <button class="btn" type="submit">Add to Cart</button>
+        </form>
+      {% endif %}
+    {% else %}
+      <a class="btn" href="{% url 'login' %}">Login to purchase</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

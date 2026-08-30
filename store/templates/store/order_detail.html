@@ -1,0 +1,21 @@
+{% extends "store/base.html" %}
+{% block title %}Order #{{ order.id }} - BookHub{% endblock %}
+{% block content %}
+<a href="{% url 'order_history' %}">&larr; Back to orders</a>
+<h1>Order #{{ order.id }}</h1>
+<p>Status: <span class="status">{{ order.get_status_display }}</span></p>
+<p>Placed on: {{ order.created_at|date:"Y-m-d H:i" }}</p>
+<p>Delivery Address: {{ order.address }}</p>
+<table>
+  <tr><th>Book</th><th>Price</th><th>Quantity</th><th>Subtotal</th></tr>
+  {% for item in order.items.all %}
+  <tr>
+    <td>{{ item.book_title }}</td>
+    <td>Rs. {{ item.price }}</td>
+    <td>{{ item.quantity }}</td>
+    <td>Rs. {{ item.subtotal }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<h3 style="margin-top:16px;">Total: Rs. {{ order.total_amount }}</h3>
+{% endblock %}

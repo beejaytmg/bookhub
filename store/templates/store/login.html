@@ -1,0 +1,11 @@
+{% extends "store/base.html" %}
+{% block title %}Login - BookHub{% endblock %}
+{% block content %}
+<h1>Login</h1>
+<form method="post" class="auth-form">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn" type="submit">Login</button>
+</form>
+<p style="text-align:center; margin-top:12px;">Don't have an account? <a href="{% url 'register' %}">Register</a></p>
+{% endblock %}

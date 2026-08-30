@@ -1,0 +1,34 @@
+{% extends "store/base.html" %}
+{% block title %}Books - BookHub{% endblock %}
+{% block content %}
+<h1>Books</h1>
+<form method="get" class="filters">
+  <input type="text" name="q" placeholder="Search by title or author" value="{{ query }}">
+  <select name="category">
+    <option value="">All Categories</option>
+    {% for c in categories %}
+      <option value="{{ c.id }}" {% if selected_category == c.id|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn" type="submit">Filter</button>
+</form>
+
+<div class="grid">
+  {% for book in books %}
+    <div class="card">
+      {% if book.image %}
+        <img class="cover" src="{{ book.image.url }}" alt="{{ book.title }}">
+      {% else %}
+        <div class="cover-placeholder">No Cover</div>
+      {% endif %}
+      <h3>{{ book.title }}</h3>
+      <div>{{ book.author }}</div>
+      <div class="price">Rs. {{ book.price }}</div>
+      <div>{% if book.in_stock %}In stock ({{ book.stock }}){% else %}<span style="color:#a02222;">Out of stock</span>{% endif %}</div>
+      <a class="btn" style="margin-top:8px;" href="{% url 'book_detail' book.id %}">View</a>
+    </div>
+  {% empty %}
+    <p>No books found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "store/base.html" %}
+{% block title %}My Orders - BookHub{% endblock %}
+{% block content %}
+<h1>My Orders</h1>
+{% if orders %}
+<table>
+  <tr><th>Order #</th><th>Date</th><th>Total</th><th>Status</th><th></th></tr>
+  {% for order in orders %}
+  <tr>
+    <td>{{ order.id }}</td>
+    <td>{{ order.created_at|date:"Y-m-d H:i" }}</td>
+    <td>Rs. {{ order.total_amount }}</td>
+    <td><span class="status">{{ order.get_status_display }}</span></td>
+    <td><a class="btn btn-outline" href="{% url 'order_detail' order.id %}">View</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>You have no orders yet. <a href="{% url 'book_list' %}">Start shopping</a></p>
+{% endif %}
+{% endblock %}

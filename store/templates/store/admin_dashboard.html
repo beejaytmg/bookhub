@@ -1,0 +1,31 @@
+{% extends "store/base.html" %}
+{% block title %}Dashboard - BookHub{% endblock %}
+{% block content %}
+<h1>Admin Dashboard</h1>
+<div class="stat-grid">
+  <div class="stat-card"><div class="num">{{ book_count }}</div>Books</div>
+  <div class="stat-card"><div class="num">{{ order_count }}</div>Orders</div>
+  <div class="stat-card"><div class="num">{{ user_count }}</div>Customers</div>
+</div>
+<p>
+  <a class="btn" href="/admin/store/book/">Manage Books</a>
+  <a class="btn btn-outline" href="/admin/store/category/">Manage Categories</a>
+  <a class="btn btn-outline" href="/admin/store/order/">Manage Orders</a>
+</p>
+
+<h2 class="section-title">Recent Orders</h2>
+<table>
+  <tr><th>Order #</th><th>Customer</th><th>Total</th><th>Status</th><th>Date</th></tr>
+  {% for order in recent_orders %}
+  <tr>
+    <td>{{ order.id }}</td>
+    <td>{{ order.user.username }}</td>
+    <td>Rs. {{ order.total_amount }}</td>
+    <td><span class="status">{{ order.get_status_display }}</span></td>
+    <td>{{ order.created_at|date:"Y-m-d" }}</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="5">No orders yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

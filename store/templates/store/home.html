@@ -1,0 +1,37 @@
+{% extends "store/base.html" %}
+{% block title %}BookHub - Online Book Store{% endblock %}
+{% block content %}
+<div class="hero" style="border-radius: 12px;">
+  <h1>Welcome to Book<span>Hub</span></h1>
+  <p>Browse, search, and order your favorite books online.</p>
+  <a href="{% url 'book_list' %}" class="btn" style="margin-top:10px; background:#d9a441;">Browse Books</a>
+</div>
+
+<h2 class="section-title">Categories</h2>
+<div class="filters">
+  {% for c in categories %}
+    <a class="btn btn-outline" href="{% url 'book_list' %}?category={{ c.id }}">{{ c.name }}</a>
+  {% empty %}
+    <p>No categories yet.</p>
+  {% endfor %}
+</div>
+
+<h2 class="section-title">Newly Added Books</h2>
+<div class="grid">
+  {% for book in featured_books %}
+    <div class="card">
+      {% if book.image %}
+        <img class="cover" src="{{ book.image.url }}" alt="{{ book.title }}">
+      {% else %}
+        <div class="cover-placeholder">No Cover</div>
+      {% endif %}
+      <h3>{{ book.title }}</h3>
+      <div>{{ book.author }}</div>
+      <div class="price">Rs. {{ book.price }}</div>
+      <a class="btn" href="{% url 'book_detail' book.id %}">View</a>
+    </div>
+  {% empty %}
+    <p>No books available yet. Add some from the admin panel.</p>
+  {% endfor %}
+</div>
+{% endblock %}
